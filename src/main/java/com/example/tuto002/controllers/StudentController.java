@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/estudiante")
@@ -36,6 +38,15 @@ public class StudentController {
 
     // Crear el Metodo para Eliminar un Estudiante por Id
 
+@DeleteMapping("/{id}")
+public ResponseEntity<String> delete(@PathVariable Long id){
+    boolean deleted = studentService.delete(id);
+    if(deleted){
+        return ResponseEntity.ok("Estudiante eliminado correctamente");
+    } else {
+        return ResponseEntity.notFound().build();
+    }
+}
 
     
 }

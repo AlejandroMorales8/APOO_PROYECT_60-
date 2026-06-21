@@ -39,5 +39,12 @@ public class StudentService {
     private boolean existeEstudiante(int id){
         return studentRepository.findById(id).isEmpty() == true ? false : true;
     }
-
+// En StudentService eliminar un estudiante por Id  
+public boolean delete(Long id){
+    if(studentRepository.existsById(id)){
+        studentRepository.deleteById(id);
+        return true;
+    }
+    return false;
+}
 }
